@@ -66,9 +66,29 @@ const App = () => {
 
   const experiences = [
     {
+      title: "Back-end developer",
+      company: "Curnectgate",
+      period: "Nov 2025 - Present",
+      bullets: [
+        "Collaborating with other engineers in building and testing an estate management platform using React, Flutter and Laravel",
+        "Led end to end testing to ensure bugs are caught and patched, ensuring that the user experience with clients is smooth"
+      ],
+      link: "https://curnectgate.com/",
+    },
+    {
+      title: "Back-end developer",
+      company: "Mode3 Technologies",
+      period: "Sept 2025 - Jul 2026",
+      bullets: [
+        "Lead backend development of a core banking application for a micro credit bank used to manage loans issuance, disbursement, tracking and customer data management using Go(Gin) and ProsgreSQL",
+        "Optimized querying performance for large loan and customer datasets ensuring below 200ms API responses."
+      ],
+
+    },
+    {
       title: "Back-end developer/Technical writer",
       company: "Zenolynk",
-      period: "August 2024 - July 2025",
+      period: "Aug 2024 - Jul 2025",
       bullets: [
         "Built and managed Restful APIs for mobility, ride hailing and car pooling applications using Node.JS, Typescript, MongoDB",
         "Documented application workflow, technical processes, and system architecture"
@@ -78,7 +98,7 @@ const App = () => {
     {
       title: "Instructor",
       company: "SQI College of ICT, Ibadan, Oyo State",
-      period: "May 2023 – August 2024",
+      period: "May 2023 – Aug 2024",
       bullets: [
         "Evaluated student performance resulting in 70% improvement in skill development",
         "Organized coding workshops promoting practical application of programming concepts",
@@ -113,7 +133,7 @@ const App = () => {
     {
       title: "KIK Perfumes",
       role: "Full-stack Developer",
-      period: "February 2023 – April 2023",
+      period: "Feb 2023 – Apr 2023",
       description:
         "Developed a fully functional e-commerce platform using Next.js, Node.js, Express.js, and MongoDB. Focused on replicating pixel-perfect UI/UX from design files while ensuring scalable and maintainable architecture.",
       link: "https://www.kikperfume.com/",
@@ -122,7 +142,7 @@ const App = () => {
     {
       title: "Gleam Perfumes",
       role: "Back-end Developer",
-      period: "March 2024 – August 2024",
+      period: "Mar 2024 – Aug 2024",
       description:
         "Designed and implemented RESTful APIs using Node.js, TypeScript, and MongoDB to manage inventory, customer orders, and payment processing for a luxury perfume brand.",
       link: "https://www.gleam.global/",
@@ -131,7 +151,7 @@ const App = () => {
     {
       title: "Flurrypay",
       role: "Back-end Developer",
-      period: "March 2024 – December 2024",
+      period: "Mar 2024 – Dec 2024",
       description:
         "Engineered secure and scalable RESTful APIs using Node.js, TypeScript, Express, and PostgreSQL for a fintech application supporting fiat and cryptocurrency transactions. Integrated payment logic, KYC flows, and role-based access control.",
       link: "https://flurrypay.io/",
@@ -140,7 +160,7 @@ const App = () => {
     {
       title: "Cedar AI",
       role: "Back-end Developer",
-      period: "August 2024 – January 2025",
+      period: "Aug 2024 – Jan 2025",
       description:
         "Built high-performance APIs using Node.js, TypeScript, Express, PostgreSQL, and Redis to power an AI-driven education platform. Focused on user analytics, adaptive learning modules, and content delivery.",
       link: "testing",
@@ -149,16 +169,16 @@ const App = () => {
     {
       title: "Fiyifit",
       role: "Full-stack Developer",
-      period: "January 2025 – Present",
+      period: "Jan 2025 – Present",
       description:
         "Spearheading the development of a gym management platform using Go (Gin), PostgreSQL, and TypeScript. Responsible for core features including member subscriptions, scheduling, and real-time notifications.",
-      link: "in-progress",
+      link: "https://fiyifit-admin-fe.vercel.app/",
       technologies: ["Go", "Gin", "PostgreSQL", "TypeScript", "Next.js", "Tailwind CSS", "Docker", "React-Native"]
     },
     {
       title: "Chidori",
       role: "Back-end Developer",
-      period: "January 2025 – Present",
+      period: "Jan 2025 – Apr 2025",
       description:
         "Developed and maintained mission-critical APIs for a logistics and delivery platform using Node.js, TypeScript, and PostgreSQL. Enabled real-time package tracking, delivery assignment, and driver management.",
       link: "https://apps.apple.com/app/chidori-package-delivery/id6747782664",
@@ -167,7 +187,7 @@ const App = () => {
     {
       title: "LSACA",
       role: "Back-end Developer",
-      period: "April 2025 – June 2025",
+      period: "Apr 2025 – Jun 2025",
       description:
         "Built secure RESTful APIs using Node.js, Express.js, TypeScript, and PostgreSQL to manage HIV/AIDS awareness content, test center data, and case analytics for Lagos State Aids Control Agency.",
       link: "https://uat-lasaca.mydeslynkpartners.com/",
@@ -176,7 +196,7 @@ const App = () => {
     {
       title: "ZSM",
       role: "Back-end Developer",
-      period: "August 2024 – July 2025",
+      period: "Aug 2024 – Jul 2025",
       description:
         "Built and managed RESTful APIs for mobility, ride-hailing, and carpooling applications using Node.js, TypeScript, and MongoDB. Focused on scalability, security, and performance optimization.",
       link: "https://apps.apple.com/ng/app/zeno-affordable-ride/id6746136829",
