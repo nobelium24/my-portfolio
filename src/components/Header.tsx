@@ -1,111 +1,101 @@
 import { useState } from 'react';
-import { Menu, X, User, Briefcase, Folder, Code, Linkedin, BookOpen, Sun, Moon, Github } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 
 interface HeaderProps {
-    darkMode: boolean;
-    setDarkMode: (darkMode: boolean) => void;
+  darkMode: boolean;
+  setDarkMode: (darkMode: boolean) => void;
 }
 
+const navItems = [
+  { href: '#about', label: 'About' },
+  { href: '#products', label: 'Products' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#research', label: 'Research' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
+];
+
 const Header = ({ darkMode, setDarkMode }: HeaderProps) => {
-    const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
-    const toggleMenu = () => {
-        setIsOpen(!isOpen);
-    };
+  return (
+    <header className="fixed top-0 z-50 w-full border-b border-line bg-paper/90 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
+        <a href="#top" className="font-serif text-base font-semibold text-ink sm:text-lg">
+          Ogunba Joseph Adewole
+        </a>
 
-    const toggleDarkMode = () => {
-        setDarkMode(!darkMode);
-    };
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-quiet transition-colors hover:text-ink"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
-    const navItems = [
-        { href: '#about', label: 'About', icon: User },
-        { href: '#experience', label: 'Experience', icon: Briefcase },
-        { href: '#projects', label: 'Projects', icon: Folder },
-        { href: '#skills', label: 'Skills', icon: Code },
-        { href: 'https://www.linkedin.com/in/ogunba-joseph-2a2265195/', label: 'LinkedIn', icon: Linkedin },
-        { href: 'https://medium.com/@nobelium24', label: 'Medium', icon: BookOpen },
-        { href: 'https://github.com/nobelium24', label: 'GitHub', icon: Github },
-    ];
+        <div className="flex items-center gap-3">
+          <a
+            href="/Joseph_Ogunba_CV.pdf"
+            download
+            className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent sm:inline"
+          >
+            CV
+          </a>
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="p-1.5 text-quiet transition-colors hover:text-ink"
+            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {darkMode ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <button
+            className="p-1.5 text-quiet transition-colors hover:text-ink lg:hidden"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+          >
+            {isOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </div>
+      </div>
 
-    return (
-        <header className="fixed top-0 w-full z-50 bg-white dark:bg-gray-900 shadow-sm transition-colors duration-300">
-            <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-                <h1 className="text-xl md:text-2xl font-bold whitespace-nowrap text-gray-900 dark:text-white">
-                    Ogunba Joseph Adewole
-                </h1>
-
-                <nav className="hidden md:flex items-center space-x-6">
-                    <ul className="flex space-x-6">
-                        {navItems.map((item, index) => {
-                            const Icon = item.icon;
-                            return (
-                                <li key={index} className="group relative">
-                                    <a
-                                        href={item.href}
-                                        className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 flex items-center transition-colors duration-200"
-                                        target={item.href.startsWith('http') ? '_blank' : undefined}
-                                        rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                    >
-                                        <Icon size={18} className="mr-1" />
-                                        {item.label}
-                                    </a>
-                                    <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-300 group-hover:w-full"></div>
-                                </li>
-                            );
-                        })}
-                    </ul>
-
-                    <button
-                        onClick={toggleDarkMode}
-                        className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200"
-                        aria-label="Toggle dark mode"
-                    >
-                        {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-                    </button>
-                </nav>
-
-                <div className="flex items-center space-x-4 md:hidden">
-                    <button
-                        onClick={toggleDarkMode}
-                        className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200"
-                        aria-label="Toggle dark mode"
-                    >
-                        {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-                    </button>
-
-                    <button
-                        className="focus:outline-none text-gray-700 dark:text-gray-300"
-                        onClick={toggleMenu}
-                        aria-label="Toggle menu"
-                    >
-                        {isOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
-                </div>
-            </div>
-
-            <div className={`md:hidden bg-white dark:bg-gray-800 transition-all duration-300 ease-in-out overflow-hidden ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-                <ul className="px-4 pb-4 space-y-3">
-                    {navItems.map((item, index) => {
-                        const Icon = item.icon;
-                        return (
-                            <li key={index}>
-                                <a
-                                    href={item.href}
-                                    className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 flex items-center py-2 transition-colors duration-200"
-                                    onClick={() => setIsOpen(false)}
-                                    target={item.href.startsWith('http') ? '_blank' : undefined}
-                                    rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                >
-                                    <Icon size={18} className="mr-3" />
-                                    {item.label}
-                                </a>
-                            </li>
-                        );
-                    })}
-                </ul>
-            </div>
-        </header>
-    );
+      <div
+        id="mobile-menu"
+        className={`overflow-hidden border-t border-line bg-paper transition-all duration-300 lg:hidden ${
+          isOpen ? 'max-h-[34rem] opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <nav className="mx-auto max-w-5xl px-5 py-4" aria-label="Mobile navigation">
+          <div className="grid">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="border-b border-line py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-quiet last:border-b-0 hover:text-ink"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <div className="mt-4 flex gap-5 font-mono text-[11px] uppercase tracking-[0.14em]">
+            <a href="/Joseph_Ogunba_CV.pdf" download className="text-accent underline underline-offset-4">
+              Download CV
+            </a>
+            <a href="mailto:ogunbaja24@gmail.com" className="text-accent underline underline-offset-4">
+              Email
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+  );
 };
 
 export default Header;

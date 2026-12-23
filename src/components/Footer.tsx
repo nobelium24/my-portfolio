@@ -1,10 +1,29 @@
+const links = [
+  { href: 'https://github.com/nobelium24', label: 'GitHub' },
+  { href: 'https://www.linkedin.com/in/ogunba-joseph-2a2265195/', label: 'LinkedIn' },
+  { href: 'https://medium.com/@nobelium24', label: 'Medium' },
+  { href: 'mailto:ogunbaja24@gmail.com', label: 'Email' },
+];
+
 export default function Footer() {
-    return (
-        <footer className="bg-gray-800 dark:bg-gray-900 text-white py-8">
-            <div className="max-w-6xl mx-auto px-4 text-center">
-                <p>© {new Date().getFullYear()} Ogunba Joseph Adewole's Portfolio</p>
-                <p className="mt-2 text-gray-400 dark:text-gray-500">Built with React, Tailwind CSS, and Vite</p>
-            </div>
-        </footer>
-    )
+  return (
+    <footer className="border-t border-line py-8">
+      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 font-mono text-[10px] uppercase tracking-[0.1em] text-quiet sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} Ogunba Joseph Adewole · Kurio Labs</p>
+        <div className="flex flex-wrap gap-4">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
+  );
 }

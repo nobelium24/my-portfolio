@@ -1,21 +1,15 @@
-import { motion } from "framer-motion";
 import { SectionProps } from "../types";
 
-export default function Section({ id, title, children }: SectionProps) {
+export default function Section({ id, number, title, children }: SectionProps) {
   return (
-    <section id={id} className="py-16">
-      <div className="max-w-6xl mx-auto px-4">
-        <motion.h2
-          className="text-3xl font-bold mb-8 text-gray-800 dark:text-white border-b-2 border-primary pb-2 inline-block"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          {title}
-        </motion.h2>
+    <section id={id} className="scroll-mt-20 border-t border-line py-14 md:py-20">
+      <div className="mx-auto max-w-5xl px-5">
+        <div className="mb-8 flex items-baseline gap-4">
+          <span className="font-mono text-[10px] tracking-[0.16em] text-quiet">{number}</span>
+          <h2 className="text-3xl text-ink md:text-4xl">{title}</h2>
+        </div>
         {children}
       </div>
     </section>
-  )
+  );
 }

@@ -8,8 +8,12 @@ export default {
 	theme: {
 		extend: {
 			colors: {
-				// Your original custom colors (these will work in both light and dark mode)
-				primary: '#4F46E5',
+				primary: 'rgb(var(--accent) / <alpha-value>)',
+				paper: 'rgb(var(--paper) / <alpha-value>)',
+				ink: 'rgb(var(--ink) / <alpha-value>)',
+				quiet: 'rgb(var(--quiet) / <alpha-value>)',
+				line: 'rgb(var(--line) / <alpha-value>)',
+				accent: 'rgb(var(--accent) / <alpha-value>)',
 				secondary: '#10B981',
 				tertiary: '#F59E0B',
 
