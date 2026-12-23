@@ -37,7 +37,7 @@ const experiences: ExperienceCardProps[] = [
       'Lead backend development for FiYiFit, a gym-management platform built with Go (Gin), PostgreSQL, Docker, and WebSocket.',
       'Responsible for member subscriptions, class scheduling, real-time notifications, and the modular API design for future mobile clients.',
     ],
-    link: 'https://fiyifit-admin-fe.vercel.app/',
+    link: 'https://www.fiyifit.com/',
   },
   {
     title: 'Back-end Developer / Technical Writer',
@@ -86,7 +86,7 @@ const products: ProductCardProps[] = [
       { value: '110', label: 'mobile screens' },
     ],
     technologies: ['Go', 'Gin', 'PostgreSQL', 'Redis', 'Next.js', 'React Native', 'OPay'],
-    link: 'https://fiyifit-admin-fe.vercel.app/',
+    link: 'https://www.fiyifit.com/',
     linkLabel: 'Visit FiYiFit',
   },
   {
